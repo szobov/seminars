@@ -1,9 +1,10 @@
-# NormaCore
+#
 
 <!-- npx reveal-md --host 0.0.0.0 --port 5252 --highlight-theme github --theme solarized slides.md -o ouput.html -->
 
-Physical operations platform
 ![logo](static/logo.png)<!-- .element: style="width: 50%" -->
+
+Open-source physical operations platform
 
 ---
 
@@ -25,16 +26,32 @@ Simple. Accessible. Complete.
 
 ### The Data Pipeline
 
-Sensors → RAM → NormFS → Cloud
+Sensors -> RAM -> Station -> NormFS -> Cloud
 
 ---
 
-### NormFS – Robotics-First Database
+### Station
 
-- **Captures every byte, all sensors**
-- **Datasets as views, not copies**
-- **Full telemetry: temps, currents, bus latency**
-- **Every second searchable**
+
+![station](static/station.png)
+
+---
+
+- **Captures every byte**, all sensors
+- **Datasets as views**, not copies
+- **Full telemetry**: temps, currents, bus latency
+- **Every second** searchable
+- **Single Binary**
+- **Source**: https://github.com/norma-core/norma-core
+
+---
+
+### NormFS 
+
+High-performance Robotics-First Database written in Rust
+
+Source: https://github.com/norma-core/normfs
+
 
 ---
 
@@ -110,6 +127,18 @@ Sensors → RAM → NormFS → Cloud
   </div>
 
 <div>
+
+```python
+import asyncio
+from station_py import new_station_client
+from target.gen_python.protobuf.drivers.st3215 import st3215
+
+async def main():
+    client = await new_station_client("localhost", logger)
+    client.follow("st3215/inference", entries_queue)
+
+asyncio.run(main())
+```
 
 ---
 
